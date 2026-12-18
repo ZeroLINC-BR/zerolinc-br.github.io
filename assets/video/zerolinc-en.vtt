@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.372
+ZeroLINC: Training-Free Local Classification of Security Incident Reports
+
+00:00:06.392 --> 00:00:08.757
+In the first half of 2026 alone,
+
+00:00:08.757 --> 00:00:13.333
+Brazil registered over 274,000 incident notifications.
+
+00:00:13.438 --> 00:00:18.283
+Sorting fewer than 200 reports by hand took each of two analysts 3 to 4 hours.
+
+00:00:19.038 --> 00:00:20.942
+ZeroLINC is open source.
+
+00:00:21.047 --> 00:00:24.160
+It sorts each report into one of 12 NIST categories,
+
+00:00:24.160 --> 00:00:28.294
+on one local GPU, with no training and no external API.
+
+00:00:29.044 --> 00:00:30.299
+It has two engines.
+
+00:00:30.403 --> 00:00:33.651
+The first, zero-shot, needs no examples at all
+
+00:00:33.651 --> 00:00:38.153
+and gets up to 70.9% right on 182 real reports.
+
+00:00:38.906 --> 00:00:40.810
+The second engine uses memory.
+
+00:00:40.915 --> 00:00:45.234
+Each report becomes a point on a map, and similar ones land close together.
+
+00:00:45.339 --> 00:00:49.155
+The three nearest classified neighbors vote, and the analyst can open them.
+
+00:00:49.896 --> 00:00:54.263
+A few examples are enough: with 10, 77.6%,
+
+00:00:54.430 --> 00:01:01.163
+already above zero-shot; with 30, 88.2%; with 89, 90.8%.
+
+00:01:01.918 --> 00:01:06.813
+Training does not help: retraining the whole model gives 76.1%,
+
+00:01:06.955 --> 00:01:12.082
+and just looking up the examples gives 90.5% to 91.0%.
+
+00:01:12.836 --> 00:01:17.621
+The 182 reports take 8 to 56 seconds and under 3 watt-hours.
+
+00:01:17.725 --> 00:01:21.822
+Through commercial APIs, under 25 minutes to about 3 hours.
+
+00:01:22.578 --> 00:01:28.036
+In practice, a team starts with no examples and improves with every confirmed classification,
+
+00:01:28.166 --> 00:01:30.168
+and no data leaves the organization.
