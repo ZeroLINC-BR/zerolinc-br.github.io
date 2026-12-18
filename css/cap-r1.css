@@ -1,0 +1,40 @@
+/* Result 1: the drawer of 89 labeled tickets and the accuracy line. The defaults are the finished picture. */
+.cc-r1 .cc-vista { padding: clamp(14px, 2vw, 30px) clamp(12px, 2.4vw, 36px) clamp(12px, 1.6vw, 24px); }
+
+.r1-cab { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; margin-bottom: clamp(8px, 1.2vw, 16px); }
+.r1-titulo { font-variant: small-caps; letter-spacing: 0.1em; color: var(--sepia); font-size: 0.95rem; }
+.r1-cont { color: var(--sepia); font-size: 0.95rem; white-space: nowrap; }
+.r1-cont b { display: inline-block; min-width: 2ch; text-align: right; font-weight: 650; font-size: 1.35rem; color: var(--memoria-escuro); }
+
+.r1-caixa { position: relative; }
+.r1-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r1-svg text { font-family: var(--serif); }
+.r1-grade line { stroke: rgba(var(--tinta-rgb), 0.13); stroke-width: 1; }
+.r1-grade line.r1-base { stroke: rgba(var(--tinta-rgb), 0.5); }
+.r1-eixo { font-size: 13px; fill: var(--sepia); font-variant-numeric: lining-nums tabular-nums; }
+.r1-eixo-t { font-style: italic; font-size: 13px; }
+.r1-zero line { stroke: var(--ouro); stroke-width: 2.4; stroke-dasharray: 8 6; stroke-linecap: round; }
+.r1-rot-zero { font-size: 14px; font-style: italic; fill: var(--ouro-escuro); }
+.r1-carta { fill: rgba(var(--tinta-rgb), 0.05); stroke: rgba(var(--tinta-rgb), 0.22); stroke-width: 0.8; transition: fill 0.12s; }
+.r1-carta.acesa { fill: rgba(var(--memoria-rgb), 0.82); stroke: rgba(var(--memoria-rgb), 0.9); }
+.r1-tri { fill: var(--memoria-escuro); }
+.r1-eixo-n { fill: var(--memoria-escuro); font-weight: 650; font-size: 14px; }
+.r1-curva { stroke: var(--memoria); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.r1-faixa line { stroke: var(--memoria-escuro); stroke-width: 2; stroke-linecap: round; }
+.r1-cursor line { stroke: rgba(var(--memoria-rgb), 0.55); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.r1-ponto { cursor: default; outline: none; }
+.r1-dot { fill: var(--memoria); stroke: var(--carta); stroke-width: 2.4; }
+.r1-ponto:focus-visible .r1-dot, .r1-ponto:hover .r1-dot { stroke: var(--nanquim); }
+.r1-val { font-size: 15px; font-weight: 650; fill: var(--memoria-escuro); paint-order: stroke; stroke: rgba(251, 249, 244, 0.9); stroke-width: 4px; stroke-linejoin: round; font-variant-numeric: lining-nums tabular-nums; }
+
+.r1-leg { list-style: none; margin: clamp(8px, 1vw, 14px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.86rem; color: var(--sepia); }
+.r1-leg li { display: inline-flex; align-items: center; gap: 0.5em; }
+.r1-leg i { display: inline-block; flex: none; }
+.r1-k-mem { width: 22px; height: 0; border-top: 3.4px solid var(--memoria); border-radius: 2px; }
+.r1-k-zero { width: 22px; height: 0; border-top: 2.4px dashed var(--ouro); }
+.r1-k-faixa { width: 0; height: 14px; border-left: 2px solid var(--memoria-escuro); }
+
+.cc-b-estreito .r1-eixo, .cc-b-estreito .r1-eixo-t { font-size: 11.5px; }
+.cc-b-estreito .r1-eixo-n { font-size: 12px; }
+.cc-b-estreito .r1-rot-zero { font-size: 12px; }
+.cc-b-estreito .r1-val { font-size: 13px; }

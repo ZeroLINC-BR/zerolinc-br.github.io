@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 676px 1fr; }
+  .cartao-texto { padding: 50px 0 40px 62px; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; z-index: 2; }
+  .cartao-texto .sobretitulo { margin: 0; text-align: left; font-size: 17px; }
+  .cartao-texto h1 { font-size: 40px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 4px 0 0; text-align: left; font-size: 23px; color: var(--nanquim); max-width: 590px; }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-texto .lema em { color: var(--vermelho-escuro); }
+  .cartao-autores { margin: 8px 0 0; font-size: 19px; color: var(--sepia); }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; font-size: 20px; }
+  .cartao-marca img { border-radius: 8px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .palco-og { position: relative; }
+  #nuvem { position: absolute; left: -6px; top: 70px; width: 512px; height: 470px; }
+  .tk { position: absolute; left: 8px; top: 64px; width: 190px; background: var(--carta); border: 1px solid rgba(var(--tinta-rgb), 0.5); border-left: 5px solid var(--vermelho); border-radius: 4px; padding: 9px 12px 11px; box-shadow: 3px 4px 0 rgba(var(--tinta-rgb), 0.1); font-size: 14px; }
+  .tk small { display: block; font-size: 11px; font-variant: small-caps; letter-spacing: 0.08em; color: var(--sepia); }
+  .tk b { display: block; font-family: var(--mono); font-weight: 400; font-size: 13.5px; margin: 1px 0 8px; }
+  .tk i { display: block; height: 6px; border-radius: 2px; background: rgba(var(--tinta-rgb), 0.16); margin-bottom: 6px; }
+  .tk .selo { position: absolute; right: -14px; bottom: -14px; padding: 2px 10px 3px; border: 2.5px solid var(--memoria); color: var(--memoria-escuro); background: rgba(251, 249, 244, 0.92); border-radius: 4px; transform: rotate(-7deg); text-align: center; line-height: 1.05; }
+  .tk .selo strong { display: block; font-family: var(--mono); font-size: 19px; letter-spacing: 0.06em; }
+  .tk .selo span { font-size: 10.5px; font-style: italic; }
+  .esq-tag { position: absolute; right: 36px; top: 62px; }
+</style>
+</head>
+<body>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <p class="sobretitulo">SBSeg 2026 &middot; Tools Track</p>
+  <h1>ZeroLINC: <span style="white-space: nowrap">Training-Free</span> Local Classification of Security Incident&nbsp;Reports</h1>
+  <p class="lema">12 NIST categories, one local GPU.<br><em>No training, no external API.</em></p>
+  <p class="cartao-autores">Cristhian Kapelinski, Beatriz Machado, Diego Kreutz</p>
+  <p class="cartao-marca"><img src="assets/logos/marca.svg" alt="" width="34" height="34"> ZeroLINC</p>
+</div>
+<div class="palco-og">
+  <canvas id="nuvem"></canvas>
+  <div class="tk"><small>Ticket</small><b>Re: Abuse from &lt;IP&gt;</b><i style="width:94%"></i><i style="width:76%"></i><i style="width:58%"></i><div class="selo"><strong>CAT12</strong><span>expert label</span></div></div>
+</div>
+<script type="module">
+  // the turning map of the opening figure, frozen at the end of the story: 89 labeled tickets, the new report and its 3 nearest
+  import { criar, desenhar, TOTAL } from './js/nuvem.js';
+  const cv = document.getElementById('nuvem');
+  const W = 512, H = 470, dpr = 2;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const R = 124;
+  const area = { cx: W / 2 + 6, cy: H / 2 + 4 - R * 0.2, R, clip: [0, 0, W, H] };
+  const S = { yaw: 0.62, pitch: -0.25, n: TOTAL, brilho: 1, caixa: 1, foco: -1, liga: 1, zoom: 1.35, arrasto: false, novo: { a: 1, voo: 1, pulso: 0, origem: [0, 0] } };
+  desenhar(ctx, W, H, area, criar(2026), S);
+</script>
+</body>
+</html>

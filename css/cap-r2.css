@@ -1,0 +1,62 @@
+/* Result 2: five ways to use the same labeled tickets on one accuracy scale. The defaults are the finished picture. */
+.cc-r2 .cc-vista { padding: clamp(14px, 2vw, 30px) clamp(12px, 2.2vw, 34px) clamp(12px, 1.8vw, 26px); --cols: minmax(8.6rem, 1.05fr) minmax(0, 2.3fr) 3.6rem minmax(8.2rem, 1.1fr); }
+
+.r2-cab { margin-bottom: clamp(8px, 1.2vw, 16px); }
+.r2-titulo { font-variant: small-caps; letter-spacing: 0.1em; color: var(--sepia); font-size: 0.95rem; }
+
+.r2-grade { display: grid; }
+.r2-cols { display: grid; grid-template-columns: var(--cols); column-gap: 14px; padding: 0 6px 2px; align-items: end; font-size: 0.78rem; color: var(--sepia); font-variant: small-caps; letter-spacing: 0.06em; line-height: 1.15; }
+.r2-col-acc { position: relative; padding-right: 3.2rem; }
+.r2-escala { position: relative; display: block; height: 3.1em; margin-right: 0; font-variant: lining-nums tabular-nums; letter-spacing: 0; font-variant-caps: normal; }
+.r2-escala > span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 0.95em; }
+.r2-escala > span::before { content: ""; position: absolute; left: 50%; bottom: 1.35em; width: 1px; height: 5px; background: var(--sepia-clara); }
+.r2-escala > .r2-escala-piso { top: 0; bottom: auto; transform: translateX(-9%); color: var(--ouro-escuro); font-style: italic; white-space: nowrap; }
+.r2-escala > .r2-escala-piso::before { display: none; }
+.r2-col-custo { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3em 0.6em; }
+
+.r2-grupo { margin: clamp(10px, 1.4vw, 18px) 0 2px; padding: 0 6px 4px; border-bottom: 1px solid rgba(var(--tinta-rgb), 0.18); font-size: 0.84rem; font-variant: small-caps; letter-spacing: 0.08em; color: var(--sepia); }
+.r2-grupo span { display: inline-flex; align-items: center; gap: 0.45em; }
+.r2-g-up span { color: var(--vermelho-escuro); }
+.r2-g-fr span { color: var(--memoria-escuro); }
+
+.r2-linha { --c: var(--memoria); --ct: var(--memoria-escuro); --crgb: var(--memoria-rgb);
+  position: relative; display: grid; grid-template-columns: var(--cols); column-gap: 14px; align-items: center; padding: 9px 6px; border-radius: 4px; outline: none; }
+.r2-linha.r2-up { --c: var(--vermelho); --ct: var(--vermelho-escuro); --crgb: var(--vermelho-rgb); }
+.r2-linha:hover, .r2-linha:focus-visible { background: rgba(var(--tinta-rgb), 0.05); }
+.r2-linha.r2-sel { background: rgba(var(--memoria-rgb), calc(0.08 * var(--sel, 1))); box-shadow: inset 0 0 0 calc(2px * var(--sel, 1)) rgba(var(--memoria-rgb), 0.55); }
+.r2-nome b { display: block; font-weight: 650; font-size: 1.02rem; line-height: 1.15; }
+.r2-nome span { display: block; font-size: 0.8rem; font-style: italic; color: var(--sepia); line-height: 1.2; }
+.r2-sel .r2-nome b { color: var(--memoria-escuro); }
+
+.r2-pista { position: relative; padding-right: 3.2rem; height: 34px; }
+.r2-in { position: relative; height: 100%; background:
+  linear-gradient(90deg, rgba(var(--tinta-rgb), 0.12) 1px, transparent 1px) 0% 0% / 1px 100% no-repeat,
+  linear-gradient(90deg, rgba(var(--tinta-rgb), 0.1) 1px, transparent 1px) 28.57% 0% / 1px 100% no-repeat,
+  linear-gradient(90deg, rgba(var(--tinta-rgb), 0.1) 1px, transparent 1px) 57.14% 0% / 1px 100% no-repeat,
+  linear-gradient(90deg, rgba(var(--tinta-rgb), 0.1) 1px, transparent 1px) 85.71% 0% / 1px 100% no-repeat; }
+.r2-piso { position: absolute; top: -10px; bottom: -10px; width: 0; border-left: 1.5px dashed rgba(var(--ouro-rgb), 0.9); }
+.r2-haste { position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(var(--crgb), 0.35); }
+.r2-faixa { position: absolute; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px; background: rgba(var(--crgb), 0.2); border: 1.5px solid rgba(var(--crgb), 0.75); }
+.r2-ponto { position: absolute; top: 50%; width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; border-radius: 50%; background: var(--c); border: 2.5px solid var(--carta); box-shadow: 0 0 0 1px rgba(var(--crgb), 0.6); }
+.r2-sel .r2-ponto { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.r2-val { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 650; font-size: 1.08rem; color: var(--ct); white-space: nowrap; }
+
+.r2-f1 { text-align: right; color: var(--sepia); }
+.r2-f1 b { font-weight: 600; font-size: 1.05rem; }
+.r2-custo { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.45em; row-gap: 5px; align-items: center; font-size: 0.84rem; line-height: 1.2; color: var(--sepia); }
+.r2-c-ic { display: inline-flex; color: var(--sepia-clara); transition: color 0.2s; }
+.r2-feito .r2-c-ic { color: var(--ct); }
+.r2-barra { grid-column: 1 / -1; display: block; height: 5px; border-radius: 3px; background: rgba(var(--tinta-rgb), 0.1); overflow: hidden; }
+.r2-barra i { display: block; height: 100%; width: 100%; background: var(--c); border-radius: 3px; }
+.r2-etiq { position: absolute; right: 12px; bottom: -12px; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.12em 0.7em 0.16em; border-radius: 999px; background: var(--memoria); color: #fff; font-size: 0.74rem; line-height: 1.2; opacity: var(--sel, 1); }
+
+/* narrow figure: the name and the macro-F1 on top, the scale line, then the refresh line */
+.cc-b-estreito .r2-cols { grid-template-columns: minmax(0, 1fr); }
+.cc-b-estreito .r2-col-nome, .cc-b-estreito .r2-col-f1, .cc-b-estreito .r2-col-custo { display: none; }
+.cc-b-estreito .r2-linha { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+.cc-b-estreito .r2-nome { grid-column: 1; grid-row: 1; }
+.cc-b-estreito .r2-f1 { grid-column: 2; grid-row: 1; }
+.cc-b-estreito .r2-f1 b::before { content: "F1 "; font-size: 0.75em; font-weight: 400; }
+.cc-b-estreito .r2-pista { grid-column: 1 / -1; grid-row: 2; }
+.cc-b-estreito .r2-custo { grid-column: 1 / -1; grid-row: 3; }
+.cc-b-estreito .r2-piso { top: -3px; bottom: -3px; }
